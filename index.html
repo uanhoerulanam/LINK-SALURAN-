@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#05030d">
+<meta name="description" content="Gabung saluran WhatsApp dan Telegram Ankraix Motion.">
+<title>Gabung Komunitas | Ankraix Motion</title>
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+  --bg: #05030d;
+  --blue: #2f6bff;
+  --purple: #b43cff;
+  --silver: #f2f4ff;
+  --muted: #b4b2d0;
+  --line: rgba(255,255,255,.16);
+  --grad: linear-gradient(90deg, var(--blue), var(--purple));
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--silver);
+  background: var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.bg {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(47,107,255,.36), transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(180,60,255,.34), transparent 50%),
+    var(--bg);
+}
+
+.card {
+  background: linear-gradient(160deg, rgba(255,255,255,.2), rgba(255,255,255,.05) 45%, rgba(255,255,255,.09));
+  border: 1px solid rgba(255,255,255,.3);
+  box-shadow: 0 8px 22px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.6);
+}
+
+.grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+main {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: calc(26px + env(safe-area-inset-top, 0px)) 16px calc(26px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Profil */
+.head { text-align: center; margin-bottom: 22px; }
+.avatar {
+  width: 112px; height: 112px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  box-shadow: -5px 0 18px rgba(47,107,255,.55), 5px 0 18px rgba(180,60,255,.55);
+}
+.avatar img {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 2px solid rgba(255,255,255,.22);
+  background: #0a0718;
+}
+.head h1 { font-size: 24px; line-height: 1.2; margin-bottom: 8px; }
+.head p { color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 340px; margin: 0 auto; }
+
+/* Kartu gabung */
+.join { display: grid; gap: 14px; }
+.box { border-radius: 22px; padding: 16px; }
+.box .top { display: flex; align-items: center; gap: 13px; margin-bottom: 12px; }
+.ico {
+  width: 50px; height: 50px; flex-shrink: 0;
+  border-radius: 15px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 4px 14px rgba(0,0,0,.3);
+}
+.wa .ico { background: linear-gradient(135deg, #25d366, #128c7e); }
+.tg .ico { background: linear-gradient(135deg, #2aabee, #1d7fc4); }
+.box h2 { font-size: 17px; line-height: 1.2; }
+.box small { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+.perks { list-style: none; display: grid; gap: 6px; margin-bottom: 14px; }
+.perks li { display: flex; gap: 9px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.perks li::before {
+  content: "✓"; flex-shrink: 0;
+  width: 18px; height: 18px; margin-top: 1px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.9); color: #1a1440;
+  font-size: 10px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.btns { display: grid; grid-template-columns: 1fr auto; gap: 9px; }
+.go, .copy {
+  border: 0; border-radius: 14px;
+  font-size: 14px; font-weight: 700;
+  text-align: center; text-decoration: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.go {
+  padding: 13px;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.wa .go { background: linear-gradient(135deg, #25d366, #128c7e); }
+.tg .go { background: linear-gradient(135deg, #2aabee, #1d7fc4); }
+.copy {
+  padding: 13px 15px;
+  color: var(--silver);
+  background: rgba(255,255,255,.1);
+  border: 1px solid var(--line);
+}
+.copy:active { background: rgba(255,255,255,.2); }
+.go:focus-visible, .copy:focus-visible, .more a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Efek sentuh air */
+.fx { position: relative; overflow: hidden; transition: transform .15s; }
+.fx.touch { transform: scale(.97); }
+.ripple {
+  position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.7);
+  pointer-events: none;
+  animation: rip .7s ease-out forwards;
+}
+@keyframes rip { from { transform: scale(0); opacity: 1; } to { transform: scale(14); opacity: 0; } }
+
+/* Link lain */
+.more { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.more a {
+  border-radius: 16px;
+  padding: 12px 8px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--silver);
+  font-size: 13px; font-weight: 600;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.more i { font-size: 18px; }
+
+footer { text-align: center; margin-top: 22px; font-size: 12px; color: #77749a; line-height: 1.7; }
+
+/* Toast */
+#toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 16px);
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 13px; font-weight: 600;
+  background: #1b1438;
+  border: 1px solid rgba(255,255,255,.3);
+  opacity: 0; pointer-events: none;
+  transition: opacity .25s, transform .25s;
+  z-index: 10;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+
+<body>
+<div class="bg"></div>
+
+<main>
+
+  <header class="head">
+    <div class="avatar"><img src="logo.jpg" alt="Logo Ankraix Motion aXM"></div>
+    <h1 class="grad-text">Gabung Komunitas<br>Ankraix Motion</h1>
+    <p>Dapatkan info terbaru, preset, dan promo langsung dari admin. Pilih saluran yang kamu suka.</p>
+  </header>
+
+  <section class="join">
+
+    <article class="box card wa">
+      <div class="top">
+        <div class="ico"><i class="fa-brands fa-whatsapp"></i></div>
+        <div>
+          <h2>Saluran WhatsApp</h2>
+          <small>Update resmi dari admin</small>
+        </div>
+      </div>
+      <ul class="perks">
+        <li>Info produk dan promo terbaru</li>
+        <li>Pengumuman stok dan harga</li>
+      </ul>
+      <div class="btns">
+        <a class="go fx" href="https://whatsapp.com/channel/0029VbC1J5S8kyyMKhJ1Na2w" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp"></i> Gabung sekarang
+        </a>
+        <button class="copy" type="button" data-url="https://whatsapp.com/channel/0029VbC1J5S8kyyMKhJ1Na2w" aria-label="Salin link saluran WhatsApp">
+          <i class="fa-regular fa-copy"></i>
+        </button>
+      </div>
+    </article>
+
+    <article class="box card tg">
+      <div class="top">
+        <div class="ico"><i class="fa-brands fa-telegram"></i></div>
+        <div>
+          <h2>Telegram</h2>
+          <small>Komunitas dan info lengkap</small>
+        </div>
+      </div>
+      <ul class="perks">
+        <li>Preset dan file tutorial</li>
+        <li>Update aplikasi dan pengumuman</li>
+      </ul>
+      <div class="btns">
+        <a class="go fx" href="https://t.me/ankraixmotion" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-telegram"></i> Gabung sekarang
+        </a>
+        <button class="copy" type="button" data-url="https://t.me/ankraixmotion" aria-label="Salin link Telegram">
+          <i class="fa-regular fa-copy"></i>
+        </button>
+      </div>
+    </article>
+
+  </section>
+
+  <nav class="more">
+    <a class="card fx" href="https://ankraixmotionpremium.vercel.app/" target="_blank" rel="noopener noreferrer">
+      <i class="fa-solid fa-crown"></i>Toko Premium
+    </a>
+    <a class="card fx" href="https://ankraixmotion.vercel.app" target="_blank" rel="noopener noreferrer">
+      <i class="fa-solid fa-globe"></i>Semua Link
+    </a>
+  </nav>
+
+  <footer>
+    Ankrai X Motion © <span id="year"></span><br>
+    Terima kasih sudah bergabung 🙏
+  </footer>
+
+</main>
+
+<div id="toast" role="status">Link disalin</div>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* Riak air saat sentuh */
+document.addEventListener("pointerdown", e => {
+  const el = e.target.closest(".fx");
+  if (!el) return;
+  el.classList.add("touch");
+  const r = el.getBoundingClientRect();
+  const rip = document.createElement("span");
+  rip.className = "ripple";
+  rip.style.left = (e.clientX - r.left) + "px";
+  rip.style.top = (e.clientY - r.top) + "px";
+  rip.addEventListener("animationend", () => rip.remove());
+  el.appendChild(rip);
+});
+["pointerup", "pointercancel", "pointerleave"].forEach(ev =>
+  document.addEventListener(ev, () => document.querySelectorAll(".fx.touch").forEach(x => x.classList.remove("touch")), true)
+);
+
+/* Salin link (cadangan kalau browser menolak membuka aplikasi) */
+const toast = document.getElementById("toast");
+let timer;
+function tampil(teks) {
+  toast.textContent = teks;
+  toast.classList.add("show");
+  clearTimeout(timer);
+  timer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+function salinCadangan(teks) {
+  const ta = document.createElement("textarea");
+  ta.value = teks;
+  ta.style.cssText = "position:fixed;left:-9999px;top:0";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  tampil(ok ? "Link disalin" : "Gagal menyalin, salin manual ya");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".copy");
+  if (!b) return;
+  const url = b.dataset.url;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(url).then(() => tampil("Link disalin")).catch(() => salinCadangan(url));
+  } else {
+    salinCadangan(url);
+  }
+});
+</script>
+
+</body>
+</html>
