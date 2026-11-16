@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#05030d">
-<meta name="description" content="Gabung saluran WhatsApp dan Telegram Ankraix Motion.">
-<title>Gabung Komunitas | Ankraix Motion</title>
+<meta name="description" content="Gabung saluran WhatsApp dan Telegram Ankraix Motion untuk update aplikasi mod terbaru.">
+<title>Gabung Saluran | Ankraix Motion</title>
 <link rel="icon" href="logo.jpg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -52,7 +52,7 @@ body {
 main {
   max-width: 460px;
   margin: 0 auto;
-  padding: calc(26px + env(safe-area-inset-top, 0px)) 16px calc(26px + env(safe-area-inset-bottom, 0px));
+  padding: calc(26px + env(safe-area-inset-top, 0px)) 16px calc(90px + env(safe-area-inset-bottom, 0px));
 }
 
 /* Profil */
@@ -73,6 +73,21 @@ main {
 }
 .head h1 { font-size: 24px; line-height: 1.2; margin-bottom: 8px; }
 .head p { color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 340px; margin: 0 auto; }
+
+/* Petunjuk browser TikTok */
+.hint {
+  display: none;
+  margin-bottom: 14px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #ffe9b8;
+  background: rgba(255,170,0,.14);
+  border: 1px solid rgba(255,190,60,.45);
+}
+.hint.show { display: block; }
+.hint b { color: #fff; }
 
 /* Kartu gabung */
 .join { display: grid; gap: 14px; }
@@ -114,8 +129,8 @@ main {
   color: #fff;
   box-shadow: 0 6px 18px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.45);
 }
-.wa .go { background: linear-gradient(135deg, #25d366, #128c7e); }
-.tg .go { background: linear-gradient(135deg, #2aabee, #1d7fc4); }
+.wa .go, .go.wa { background: linear-gradient(135deg, #25d366, #128c7e); }
+.tg .go, .go.tg { background: linear-gradient(135deg, #2aabee, #1d7fc4); }
 .copy {
   padding: 13px 15px;
   color: var(--silver);
@@ -123,7 +138,7 @@ main {
   border: 1px solid var(--line);
 }
 .copy:active { background: rgba(255,255,255,.2); }
-.go:focus-visible, .copy:focus-visible, .more a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.go:focus-visible, .copy:focus-visible, .more a:focus-visible, .fab:focus-visible, .skip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
 /* Efek sentuh air */
 .fx { position: relative; overflow: hidden; transition: transform .15s; }
@@ -138,23 +153,88 @@ main {
 @keyframes rip { from { transform: scale(0); opacity: 1; } to { transform: scale(14); opacity: 0; } }
 
 /* Link lain */
-.more { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 14px; }
 .more a {
   border-radius: 16px;
-  padding: 12px 8px;
+  padding: 12px 6px;
   text-align: center;
   text-decoration: none;
   color: var(--silver);
-  font-size: 13px; font-weight: 600;
+  font-size: 12px; font-weight: 600;
+  line-height: 1.25;
   display: flex; flex-direction: column; align-items: center; gap: 6px;
 }
 .more i { font-size: 18px; }
 
 footer { text-align: center; margin-top: 22px; font-size: 12px; color: #77749a; line-height: 1.7; }
 
+/* Tombol melayang */
+.fab {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 13px 22px;
+  border: 0; border-radius: 999px;
+  font-size: 14px; font-weight: 800;
+  color: #fff;
+  background: var(--grad);
+  box-shadow: 0 8px 22px rgba(80,90,255,.5), inset 0 1px 0 rgba(255,255,255,.5);
+  cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* Dialog gabung */
+#dlg {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px;
+  background: rgba(5,3,13,.82);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .25s;
+}
+#dlg.open { opacity: 1; pointer-events: auto; }
+.dlg-box {
+  position: relative;
+  width: 100%; max-width: 360px;
+  padding: 24px 20px 18px;
+  border-radius: 26px;
+  text-align: center;
+  transform: translateY(16px) scale(.97);
+  transition: transform .3s cubic-bezier(.34,1.4,.5,1);
+  background: linear-gradient(160deg, rgba(255,255,255,.26), rgba(255,255,255,.08) 45%, rgba(255,255,255,.12)), #120d26;
+  border: 1px solid rgba(255,255,255,.4);
+  box-shadow: 0 16px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.7);
+}
+#dlg.open .dlg-box { transform: none; }
+.dlg-logo {
+  width: 64px; height: 64px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  box-shadow: -4px 0 14px rgba(47,107,255,.6), 4px 0 14px rgba(180,60,255,.6);
+}
+.dlg-box h3 { font-size: 20px; line-height: 1.25; margin-bottom: 6px; }
+.dlg-box p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+.dlg-btns { display: grid; gap: 10px; }
+.dlg-btns .go { padding: 14px; font-size: 15px; }
+.skip {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: 0; background: none;
+  color: var(--muted);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.dlg-copy { margin-top: 10px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+
 /* Toast */
 #toast {
-  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom, 0px));
   transform: translate(-50%, 16px);
   padding: 11px 18px;
   border-radius: 999px;
@@ -163,7 +243,7 @@ footer { text-align: center; margin-top: 22px; font-size: 12px; color: #77749a; 
   border: 1px solid rgba(255,255,255,.3);
   opacity: 0; pointer-events: none;
   transition: opacity .25s, transform .25s;
-  z-index: 10;
+  z-index: 60;
 }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
@@ -178,9 +258,13 @@ footer { text-align: center; margin-top: 22px; font-size: 12px; color: #77749a; 
 
   <header class="head">
     <div class="avatar"><img src="logo.jpg" alt="Logo Ankraix Motion aXM"></div>
-    <h1 class="grad-text">Gabung Komunitas<br>Ankraix Motion</h1>
-    <p>Dapatkan info terbaru, preset, dan promo langsung dari admin. Pilih saluran yang kamu suka.</p>
+    <h1 class="grad-text">Ikuti Saluran<br>Ankraix Motion</h1>
+    <p>Dapatkan update aplikasi mod terbaru, tutorial, dan info penting langsung dari admin. Gratis, tinggal gabung.</p>
   </header>
+
+  <div class="hint" id="hint">
+    <b>Dibuka dari TikTok?</b> Kalau tombol tidak merespons, tekan menu <b>⋮</b> di pojok layar lalu pilih <b>Buka di browser</b>. Atau tekan tombol salin link di bawah.
+  </div>
 
   <section class="join">
 
@@ -193,8 +277,8 @@ footer { text-align: center; margin-top: 22px; font-size: 12px; color: #77749a; 
         </div>
       </div>
       <ul class="perks">
-        <li>Info produk dan promo terbaru</li>
-        <li>Pengumuman stok dan harga</li>
+        <li>Info aplikasi mod terbaru</li>
+        <li>Pengumuman update langsung ke WhatsApp</li>
       </ul>
       <div class="btns">
         <a class="go fx" href="https://whatsapp.com/channel/0029VbC1J5S8kyyMKhJ1Na2w" target="_blank" rel="noopener noreferrer">
@@ -210,19 +294,19 @@ footer { text-align: center; margin-top: 22px; font-size: 12px; color: #77749a; 
       <div class="top">
         <div class="ico"><i class="fa-brands fa-telegram"></i></div>
         <div>
-          <h2>Telegram</h2>
-          <small>Komunitas dan info lengkap</small>
+          <h2>Channel Telegram</h2>
+          <small>File dan info lengkap</small>
         </div>
       </div>
       <ul class="perks">
-        <li>Preset dan file tutorial</li>
-        <li>Update aplikasi dan pengumuman</li>
+        <li>Download aplikasi mod dan file tutorial</li>
+        <li>Update terbaru dan pengumuman</li>
       </ul>
       <div class="btns">
         <a class="go fx" href="https://t.me/ankraixmotion" target="_blank" rel="noopener noreferrer">
           <i class="fa-brands fa-telegram"></i> Gabung sekarang
         </a>
-        <button class="copy" type="button" data-url="https://t.me/ankraixmotion" aria-label="Salin link Telegram">
+        <button class="copy" type="button" data-url="https://t.me/ankraixmotion" aria-label="Salin link channel Telegram">
           <i class="fa-regular fa-copy"></i>
         </button>
       </div>
@@ -231,8 +315,11 @@ footer { text-align: center; margin-top: 22px; font-size: 12px; color: #77749a; 
   </section>
 
   <nav class="more">
-    <a class="card fx" href="https://ankraixmotionpremium.vercel.app/" target="_blank" rel="noopener noreferrer">
-      <i class="fa-solid fa-crown"></i>Toko Premium
+    <a class="card fx" href="https://anganteng.blogspot.com/2026/09/cara-dowload-aplikasinya.html?m=1" target="_blank" rel="noopener noreferrer">
+      <i class="fa-solid fa-download"></i>Tutorial APK
+    </a>
+    <a class="card fx" href="https://linktr.ee/ankaixmotion" target="_blank" rel="noopener noreferrer">
+      <i class="fa-brands fa-android"></i>List Aplikasi
     </a>
     <a class="card fx" href="https://ankraixmotion.vercel.app" target="_blank" rel="noopener noreferrer">
       <i class="fa-solid fa-globe"></i>Semua Link
@@ -241,15 +328,68 @@ footer { text-align: center; margin-top: 22px; font-size: 12px; color: #77749a; 
 
   <footer>
     Ankrai X Motion © <span id="year"></span><br>
-    Terima kasih sudah bergabung 🙏
+    Terima kasih sudah mengikuti 🙏
   </footer>
 
 </main>
+
+<button class="fab" id="fab" type="button"><i class="fa-solid fa-bell"></i> Gabung Saluran</button>
+
+<!-- Dialog gabung -->
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+  <div class="dlg-box">
+    <img class="dlg-logo" src="logo.jpg" alt="">
+    <h3 id="dlg-title" class="grad-text">Jangan ketinggalan update!</h3>
+    <p>Gabung saluran supaya kamu dapat info aplikasi mod terbaru lebih dulu. Pilih yang kamu suka:</p>
+    <div class="dlg-btns">
+      <a class="go wa fx" href="https://whatsapp.com/channel/0029VbC1J5S8kyyMKhJ1Na2w" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i> Saluran WhatsApp
+      </a>
+      <a class="go tg fx" href="https://t.me/ankraixmotion" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-telegram"></i> Channel Telegram
+      </a>
+    </div>
+    <div class="dlg-copy" id="dlg-copy" hidden>Kalau tidak terbuka, tekan ⋮ lalu <b>Buka di browser</b>.</div>
+    <button class="skip" id="skip" type="button">Nanti saja</button>
+  </div>
+</div>
 
 <div id="toast" role="status">Link disalin</div>
 
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* Deteksi browser bawaan aplikasi (TikTok, Instagram, Facebook) */
+const inApp = /TikTok|musical_ly|BytedanceWebview|Bytedance|Instagram|FBAN|FBAV/i.test(navigator.userAgent);
+if (inApp) {
+  document.getElementById("hint").classList.add("show");
+  document.getElementById("dlg-copy").hidden = false;
+}
+
+/* Dialog gabung */
+const dlg = document.getElementById("dlg");
+let lastFocus = null;
+
+function bukaDialog() {
+  lastFocus = document.activeElement;
+  dlg.classList.add("open");
+  const first = dlg.querySelector(".go");
+  if (first) setTimeout(() => first.focus({ preventScroll: true }), 60);
+}
+function tutupDialog() {
+  dlg.classList.remove("open");
+  try { sessionStorage.setItem("dlg_ditutup", "1"); } catch (e) {}
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+
+document.getElementById("skip").addEventListener("click", tutupDialog);
+document.getElementById("fab").addEventListener("click", bukaDialog);
+dlg.addEventListener("click", e => { if (e.target === dlg) tutupDialog(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && dlg.classList.contains("open")) tutupDialog(); });
+
+let sudahDitutup = false;
+try { sudahDitutup = sessionStorage.getItem("dlg_ditutup") === "1"; } catch (e) {}
+if (!sudahDitutup) setTimeout(bukaDialog, 900);
 
 /* Riak air saat sentuh */
 document.addEventListener("pointerdown", e => {
