@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#05030d">
-<meta name="description" content="Gabung saluran WhatsApp dan Telegram ANKRAIXMOTION untuk update aplikasi mod terbaru.">
-<title>ANKRAIXMOTION | Gabung Saluran</title>
+<meta name="description" content="Gabung saluran WhatsApp dan Telegram ANXERO untuk update aplikasi mod terbaru.">
+<title>ANXERO | Gabung Saluran</title>
 <link rel="icon" href="logo.jpg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -90,8 +90,8 @@ main {
   border-radius: 50%;
   object-fit: cover;
   display: block;
-  border: 3px solid #0a0718;
-  background: #0a0718;
+  border: 3px solid #000;
+  background: #000;
 }
 
 .official {
@@ -250,6 +250,7 @@ footer b { letter-spacing: 1px; color: #9a97ba; }
   box-shadow: 0 8px 22px rgba(80,90,255,.5), inset 0 1px 0 rgba(255,255,255,.5);
   cursor: pointer;
   display: flex; align-items: center; gap: 8px;
+  white-space: nowrap;
 }
 
 /* Dialog gabung */
@@ -260,10 +261,10 @@ footer b { letter-spacing: 1px; color: #9a97ba; }
   background: rgba(5,3,13,.82);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  opacity: 0; pointer-events: none;
-  transition: opacity .25s;
+  opacity: 0; pointer-events: none; visibility: hidden;
+  transition: opacity .25s, visibility .25s;
 }
-#dlg.open { opacity: 1; pointer-events: auto; }
+#dlg.open { opacity: 1; pointer-events: auto; visibility: visible; }
 .dlg-box {
   position: relative;
   width: 100%; max-width: 360px;
@@ -324,9 +325,9 @@ footer b { letter-spacing: 1px; color: #9a97ba; }
 <main>
 
   <header class="hero card">
-    <div class="avatar"><img src="logo.jpg" alt="Logo ANKRAIXMOTION"></div>
+    <div class="avatar"><img src="logo.jpg" alt="Logo ANXERO"></div>
     <div class="official"><i class="fa-solid fa-circle-check"></i> OFFICIAL CHANNEL</div>
-    <h1 class="brand"><span class="a">ANKRAIX</span><span class="b">MOTION</span></h1>
+    <h1 class="brand"><span class="a">ANX</span><span class="b">ERO</span></h1>
     <p class="sub">Gabung saluran untuk dapat update aplikasi mod terbaru langsung dari admin.</p>
     <div class="chips">
       <span><i class="fa-solid fa-bolt"></i>Update Cepat</span>
@@ -354,10 +355,10 @@ footer b { letter-spacing: 1px; color: #9a97ba; }
         <li>Pengumuman update langsung ke WhatsApp</li>
       </ul>
       <div class="btns">
-        <a class="go fx" href="https://whatsapp.com/channel/0029VbC1J5S8kyyMKhJ1Na2w" target="_blank" rel="noopener noreferrer">
+        <a class="go fx" href="https://whatsapp.com/channel/0029VbDwDua7YScwWS67qa2H" target="_blank" rel="noopener noreferrer">
           <i class="fa-brands fa-whatsapp"></i> Gabung sekarang
         </a>
-        <button class="copy" type="button" data-url="https://whatsapp.com/channel/0029VbC1J5S8kyyMKhJ1Na2w" aria-label="Salin link saluran WhatsApp">
+        <button class="copy" type="button" data-url="https://whatsapp.com/channel/0029VbDwDua7YScwWS67qa2H" aria-label="Salin link saluran WhatsApp">
           <i class="fa-regular fa-copy"></i>
         </button>
       </div>
@@ -394,7 +395,7 @@ footer b { letter-spacing: 1px; color: #9a97ba; }
   </div>
 
   <footer>
-    <b>ANKRAIXMOTION</b> © <span id="year"></span><br>
+    <b>ANXERO</b> © <span id="year"></span><br>
     Terima kasih sudah mengikuti 🙏
   </footer>
 
@@ -409,7 +410,7 @@ footer b { letter-spacing: 1px; color: #9a97ba; }
     <h3 id="dlg-title" class="grad-text">Jangan ketinggalan update!</h3>
     <p>Gabung saluran supaya kamu dapat info aplikasi mod terbaru lebih dulu. Pilih yang kamu suka:</p>
     <div class="dlg-btns">
-      <a class="go wa fx" href="https://whatsapp.com/channel/0029VbC1J5S8kyyMKhJ1Na2w" target="_blank" rel="noopener noreferrer">
+      <a class="go wa fx" href="https://whatsapp.com/channel/0029VbDwDua7YScwWS67qa2H" target="_blank" rel="noopener noreferrer">
         <i class="fa-brands fa-whatsapp"></i> Saluran WhatsApp
       </a>
       <a class="go tg fx" href="https://t.me/ankraixmotion" target="_blank" rel="noopener noreferrer">
